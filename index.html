@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SilaiStudio — Bespoke Tailoring & Raw Textile Showroom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-cluster">
+        <div class="brand" onclick="resetHome()">
+          <div class="brand-logo-wrap">
+            <img id="brandLogoImg" src="/assest/logo/logo.png" alt="SilaiStudio Logo" onload="this.style.display='block'; document.getElementById('brandFallbackSigil').style.display='none';" onerror="this.style.display='none'; document.getElementById('brandFallbackSigil').style.display='grid';" />
+            <div class="brand-sigil" id="brandFallbackSigil">S</div>
+          </div>
+          <div>
+            <h1>SilaiStudio</h1>
+            <span>Editorial Couture • Custom Stitching</span>
+          </div>
+        </div>
+
+        <div class="location-pill">
+          <span>📍</span>
+          <select id="citySelect" aria-label="Select City" onchange="handleCityChange(this.value)">
+            <option value="Pune">Pune 411045</option>
+            <option value="Mumbai">Mumbai 400050</option>
+            <option value="Delhi">Delhi 110049</option>
+            <option value="Bengaluru">Bengaluru 560038</option>
+            <option value="Shegaon">Shegaon 444203</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="search-wrap" id="searchContainer">
+        <div class="search-box">
+          <button type="button" class="mic-btn" id="micBtn" title="Voice Search" onclick="triggerVoiceSearch()">🎤</button>
+          <input type="text" id="searchInput" placeholder="Type..." autocomplete="off" onfocus="openAutocomplete()" oninput="handleSearchTyping(this.value)" onkeydown="handleSearchKeydown(event)" />
+          <button type="button" class="clear-search-btn" id="clearSearchBtn" onclick="clearSearchInput()">✕</button>
+          <span class="kbd-hint">search</span>
+        </div>
+        <div class="autocomplete-panel" id="autocompletePanel"></div>
+      </div>
+
+      <div class="action-bar">
+        <button type="button" class="glass-btn" onclick="openOrdersModal()">Orders <span class="badge-pill" id="ordersCountBadge">2</span></button>
+        <button type="button" class="glass-btn" onclick="openDrawer('wishlist')">♥ Wishlist <span class="badge-pill" id="wishCountBadge">0</span></button>
+        <button type="button" class="glass-btn gold" onclick="openDrawer('cart')">Bag <span class="badge-pill dark" id="cartCountBadge">0</span></button>
+      </div>
+    </div>
+
+    <div class="subbar">
+      <div class="subbar-inner">
+        <button type="button" class="cat-chip active" data-filter="ALL" onclick="filterByCategory('ALL', this)">All Materials (60)</button>
+        <button type="button" class="cat-chip" data-filter="Fabric Material" onclick="filterByCategory('Fabric Material', this)">Fabric Material (15)</button>
+        <button type="button" class="cat-chip" data-filter="Lace Material" onclick="filterByCategory('Lace Material', this)">Lace Material (15)</button>
+        <button type="button" class="cat-chip" data-filter="Dimods & Stones" onclick="filterByCategory('Dimods & Stones', this)">Dimods &amp; Stones (15)</button>
+        <button type="button" class="cat-chip" data-filter="Dupatta Fabric" onclick="filterByCategory('Dupatta Fabric', this)">Dupatta Fabric (15)</button>
+        <span style="width:1px; height:18px; background:var(--line); margin:0 4px;"></span>
+        <button type="button" class="cat-chip" onclick="scrollToChapter('chapter-studio')">✦ Drape &amp; Stitch Studio</button>
+        <button type="button" class="cat-chip" onclick="scrollToChapter('chapter-tailors')">✂ Master Tailors (10)</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-stage" id="heroStage">
+    <div class="hero-ambient-orb orb-1"></div>
+    <div class="hero-ambient-orb orb-2"></div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow">● Bespoke Raw Material &amp; Couture Stitching Atelier</div>
+        <h2>Source Raw Weaves. <em>Stitched</em> to Your Exact Form.</h2>
+        <p>Curate fabrics, laces, stones, and dupattas—then dispatch directly to 10 verified master tailors for custom stitching.</p>
+        <div class="hero-cta-row">
+          <button type="button" class="btn-champagne" onclick="scrollToChapter('chapter-materials')">Explore 60 Raw Materials</button>
+          <button type="button" class="btn-ghost" onclick="scrollToChapter('chapter-studio')">Open Drape &amp; Stitch Studio ✦</button>
+        </div>
+        <div class="hero-edit-switcher" id="heroEditSwitcher">
+          <button type="button" class="edit-pill active" onclick="selectHeroEdit(0, this)">Bridal Lehenga Edit</button>
+          <button type="button" class="edit-pill" onclick="selectHeroEdit(1, this)">Royal Silk Anarkali</button>
+          <button type="button" class="edit-pill" onclick="selectHeroEdit(2, this)">Groom Zardozi Sherwani</button>
+        </div>
+      </div>
+
+      <div class="hero-3d-viewport" id="hero3dViewport">
+        <div class="orbit-ring"></div>
+        <div class="orbit-ring inner"></div>
+        <div class="layer-card layer-base" id="heroBaseCard">
+          <img id="heroBaseImg" src="/assest/hero image/Gold Katan Banarasi Brocade.jpeg" alt="Hero Base Fabric" />
+          <div class="layer-caption">
+            <span id="heroBaseTag">BRIDAL WEAVE • 45" WIDTH</span>
+            <strong id="heroBaseTitle">Crimson &amp; Gold Katan Banarasi Brocade</strong>
+          </div>
+        </div>
+        <div class="layer-card layer-trim" id="heroTrimCard">
+          <img id="heroTrimImg" src="/assest/hero image/Antique Gold Zari Gota Patti.jpeg" alt="Hero Border Trim" />
+          <div style="font-size:11px; color:var(--champagne); font-weight:700;" id="heroTrimTag">+ Rajasthani Gota Trim</div>
+          <div style="font-size:12px; color:var(--ivory);" id="heroTrimTitle">Antique Gold Zari Gota Patti</div>
+        </div>
+        <div class="layer-card layer-fit" id="heroFitCard">
+          <div style="font-size:10px; letter-spacing:1.2px; text-transform:uppercase; color:var(--champagne); font-weight:700;">BESPOKE ESTIMATE</div>
+          <div style="font-family:'Cormorant Garamond',serif; font-size:21px; font-weight:700; margin-top:2px;" id="heroEstimateTitle">4.5m + 6m Trim • ₹7,080</div>
+          <div style="font-size:11px; color:var(--ivory-dim); margin-top:2px;" id="heroEstimateSub">Direct-to-Tailor Handover ✓</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter-section" id="chapter-materials">
+    <div class="chapter-sticky-bar">
+      <div class="chapter-sticky-inner">
+        <div class="chapter-heading">
+          <span class="chapter-num">01</span>
+          <div>
+            <h3 id="materialsChapterTitle">Raw Textiles &amp; Embellishments (60)</h3>
+            <p id="materialsChapterSub">15 Fabric Material • 15 Lace Material • 15 Dimods &amp; Stones • 15 Dupatta Fabric</p>
+          </div>
+        </div>
+        <button type="button" class="cat-chip" onclick="filterByCategory('ALL', document.querySelector('.cat-chip[data-filter=ALL]'))">Show All 60</button>
+      </div>
+    </div>
+
+    <div class="editorial-catalog" id="materialsGrid">
+
+      <!-- FABRIC MATERIAL (1–15) -->
+      <article class="mat-card" data-id="1" data-cat="Fabric Material"><div class="mat-media"><img src="/assest/fabric/aari work antique tissue silk.jpeg" alt="Aari Work Antique Tissue Silk" /><span class="mat-cat-tag">Fabric Material</span><button type="button" class="wish-heart" onclick="toggleWishlist(1)">🤍</button></div><div class="mat-body"><span class="mat-shop">Aundh Royal Weaves • Pune</span><h4 class="mat-title">Aari Work Antique Tissue Silk</h4><p class="mat-spec">44" Width • Hand-Aari Metallic Tissue</p><div class="mat-controls"><div><strong>₹1120</strong><small>/meter</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-1"><option value="1">1m</option><option value="2" selected>2m</option><option value="3">3m</option><option value="4">4m</option><option value="5">5m</option></select><button type="button" class="btn-dark" onclick="addFromCard(1)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="2" data-cat="Fabric Material"><div class="mat-media"><img src="/assest/fabric/Azure Katan Banarasi Brocade.jpeg" alt="Azure Katan Banarasi Brocade" /><span class="mat-cat-tag">Fabric Material</span><button type="button" class="wish-heart" onclick="toggleWishlist(2)">🤍</button></div><div class="mat-body"><span class="mat-shop">Varanasi Heritage Depot • Mumbai</span><h4 class="mat-title">Azure Katan Banarasi Brocade</h4><p class="mat-spec">45" Width • Pure Katan Zari Handloom</p><div class="mat-controls"><div><strong>₹1280</strong><small>/meter</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-2"><option value="1">1m</option><option value="2" selected>2m</option><option value="3">3m</option><option value="4">4m</option><option value="5">5m</option></select><button type="button" class="btn-dark" onclick="addFromCard(2)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="3" data-cat="Fabric Material"><div class="mat-media"><img src="/assest/fabric/Crimson & Gold Katan Banarasi Brocade.jpeg" alt="Crimson & Gold Katan Banarasi Brocade" /><span class="mat-cat-tag">Fabric Material</span><button type="button" class="wish-heart" onclick="toggleWishlist(3)">🤍</button></div><div class="mat-body"><span class="mat-shop">Varanasi Heritage Depot • Pune</span><h4 class="mat-title">Crimson &amp; Gold Katan Banarasi Brocade</h4><p class="mat-spec">45" Width • Pure Katan Zari Handloom</p><div class="mat-controls"><div><strong>₹1200</strong><small>/meter</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-3"><option value="1">1m</option><option value="2" selected>2m</option><option value="3">3m</option><option value="4">4m</option><option value="5">5m</option></select><button type="button" class="btn-dark" onclick="addFromCard(3)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="4" data-cat="Fabric Material"><div class="mat-media"><img src="/assest/fabric/Deep Emerald Pure Mulberry Raw Silk.jpeg" alt="Deep Emerald Pure Mulberry Raw Silk" /><span class="mat-cat-tag">Fabric Material</span><button type="button" class="wish-heart" onclick="toggleWishlist(4)">🤍</button></div><div class="mat-body"><span class="mat-shop">Koregaon Looms &amp; Weaves • Pune</span><h4 class="mat-title">Deep Emerald Pure Mulberry Raw Silk</h4><p class="mat-spec">44" Width • Handloom Mulberry Silk</p><div class="mat-controls"><div><strong>₹850</strong><small>/meter</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-4"><option value="1">1m</option><option value="2" selected>2m</option><option value="3">3m</option><option value="4">4m</option><option value="5">5m</option></select><button type="button" class="btn-dark" onclick="addFromCard(4)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="5" data-cat="Fabric Material"><div class="mat-media"><img src="/assest/fabric/Champagne Rose Embroidered Net.jpeg" alt="Champagne Rose Embroidered Net" /><span class="mat-cat-tag">Fabric Material</span><button type="button" class="wish-heart" onclick="toggleWishlist(5)">🤍</button></div><div class="mat-body"><span class="mat-shop">Bandra Couture Textiles • Mumbai</span><h4 class="mat-title">Champagne Rose Embroidered Net</h4><p class="mat-spec">44" Width • Hand-Zari &amp; Sequin Net</p><div class="mat-controls"><div><strong>₹650</strong><small>/meter</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-5"><option value="1">1m</option><option value="2" selected>2m</option><option value="3">3m</option><option value="4">4m</option><option value="5">5m</option></select><button type="button" class="btn-dark" onclick="addFromCard(5)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="6" data-cat="Fabric Material"><div class="mat-media"><img src="/assest/fabric/Apricot Chanderi Silk Organza.jpeg" alt="Apricot Chanderi Silk Organza" /><span class="mat-cat-tag">Fabric Material</span><button type="button" class="wish-heart" onclick="toggleWishlist(6)">🤍</button></div><div class="mat-body"><span class="mat-shop">South Ex Handloom Guild • Delhi</span><h4 class="mat-title">Apricot Chanderi Silk Organza</h4><p class="mat-spec">44" Width • Sheer Zari Butti Organza</p><div class="mat-controls"><div><strong>₹740</strong><small>/meter</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-6"><option value="1">1m</option><option value="2" selected>2m</option><option value="3">3m</option><option value="4">4m</option><option value="5">5m</option></select><button type="button" class="btn-dark" onclick="addFromCard(6)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="7" data-cat="Fabric Material"><div class="mat-media"><img src="/assest/fabric/Ivory Pearl-Work Organza Silk.jpeg" alt="Ivory Pearl-Work Organza Silk" /><span class="mat-cat-tag">Fabric Material</span><button type="button" class="wish-heart" onclick="toggleWishlist(7)">🤍</button></div><div class="mat-body"><span class="mat-shop">Aundh Designer Textiles • Pune</span><h4 class="mat-title">Ivory Pearl-Work Organza Silk</h4><p class="mat-spec">44" Width • Sheer Silk Organza</p><div class="mat-controls"><div><strong>₹780</strong><small>/meter</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-7"><option value="1">1m</option><option value="2" selected>2m</option><option value="3">3m</option><option value="4">4m</option><option value="5">5m</option></select><button type="button" class="btn-dark" onclick="addFromCard(7)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="8" data-cat="Fabric Material"><div class="mat-media"><img src="/assest/fabric/Midnight Blue Velvet Couture Fabric.jpeg" alt="Midnight Blue Velvet Couture Fabric" /><span class="mat-cat-tag">Fabric Material</span><button type="button" class="wish-heart" onclick="toggleWishlist(8)">🤍</button></div><div class="mat-body"><span class="mat-shop">Colaba Royal Fabrics • Mumbai</span><h4 class="mat-title">Midnight Blue Velvet Couture Fabric</h4><p class="mat-spec">54" Width • Micro-Silk Bridal Velvet</p><div class="mat-controls"><div><strong>₹940</strong><small>/meter</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-8"><option value="1">1m</option><option value="2" selected>2m</option><option value="3">3m</option><option value="4">4m</option><option value="5">5m</option></select><button type="button" class="btn-dark" onclick="addFromCard(8)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="9" data-cat="Fabric Material"><div class="mat-media"><img src="/assest/fabric/Blush Pink Sequined Georgette.jpeg" alt="Blush Pink Sequined Georgette" /><span class="mat-cat-tag">Fabric Material</span><button type="button" class="wish-heart" onclick="toggleWishlist(9)">🤍</button></div><div class="mat-body"><span class="mat-shop">FC Road Studio Textiles • Pune</span><h4 class="mat-title">Blush Pink Sequined Georgette</h4><p class="mat-spec">44" Width • Viscose Georgette</p><div class="mat-controls"><div><strong>₹590</strong><small>/meter</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-9"><option value="1">1m</option><option value="2" selected>2m</option><option value="3">3m</option><option value="4">4m</option><option value="5">5m</option></select><button type="button" class="btn-dark" onclick="addFromCard(9)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="10" data-cat="Fabric Material"><div class="mat-media"><img src="/assest/fabric/Mustard Handloom Chanderi Silk.jpeg" alt="Mustard Handloom Chanderi Silk" /><span class="mat-cat-tag">Fabric Material</span><button type="button" class="wish-heart" onclick="toggleWishlist(10)">🤍</button></div><div class="mat-body"><span class="mat-shop">Chandni Chowk Weaves • Delhi</span><h4 class="mat-title">Mustard Handloom Chanderi Silk</h4><p class="mat-spec">44" Width • Chanderi Silk-Cotton</p><div class="mat-controls"><div><strong>₹710</strong><small>/meter</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-10"><option value="1">1m</option><option value="2" selected>2m</option><option value="3">3m</option><option value="4">4m</option><option value="5">5m</option></select><button type="button" class="btn-dark" onclick="addFromCard(10)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="11" data-cat="Fabric Material"><div class="mat-media"><img src="/assest/fabric/Sage Green Chikankari Cotton Mulmul.jpeg" alt="Sage Green Chikankari Cotton Mulmul" /><span class="mat-cat-tag">Fabric Material</span><button type="button" class="wish-heart" onclick="toggleWishlist(11)">🤍</button></div><div class="mat-body"><span class="mat-shop">Indiranagar Craft Corner • Bengaluru</span><h4 class="mat-title">Sage Green Chikankari Cotton Mulmul</h4><p class="mat-spec">44" Width • Hand-Embroidered Mulmul</p><div class="mat-controls"><div><strong>₹540</strong><small>/meter</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-11"><option value="1">1m</option><option value="2" selected>2m</option><option value="3">3m</option><option value="4">4m</option><option value="5">5m</option></select><button type="button" class="btn-dark" onclick="addFromCard(11)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="12" data-cat="Fabric Material"><div class="mat-media"><img src="/assest/fabric/Wine Maroon Tissue Silk Jacquard.jpeg" alt="Wine Maroon Tissue Silk Jacquard" /><span class="mat-cat-tag">Fabric Material</span><button type="button" class="wish-heart" onclick="toggleWishlist(12)">🤍</button></div><div class="mat-body"><span class="mat-shop">Baner Bridal Fabrics • Pune</span><h4 class="mat-title">Wine Maroon Tissue Silk Jacquard</h4><p class="mat-spec">44" Width • Metallic Tissue Silk</p><div class="mat-controls"><div><strong>₹890</strong><small>/meter</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-12"><option value="1">1m</option><option value="2" selected>2m</option><option value="3">3m</option><option value="4">4m</option><option value="5">5m</option></select><button type="button" class="btn-dark" onclick="addFromCard(12)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="13" data-cat="Fabric Material"><div class="mat-media"><img src="/assest/fabric/Antique Gold Zari Weaving Tussar.jpeg" alt="Antique Gold Zari Weaving Tussar" /><span class="mat-cat-tag">Fabric Material</span><button type="button" class="wish-heart" onclick="toggleWishlist(13)">🤍</button></div><div class="mat-body"><span class="mat-shop">Mysore Silk Guild • Bengaluru</span><h4 class="mat-title">Antique Gold Zari Weaving Tussar</h4><p class="mat-spec">45" Width • Pure Tussar Ghicha</p><div class="mat-controls"><div><strong>₹980</strong><small>/meter</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-13"><option value="1">1m</option><option value="2" selected>2m</option><option value="3">3m</option><option value="4">4m</option><option value="5">5m</option></select><button type="button" class="btn-dark" onclick="addFromCard(13)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="14" data-cat="Fabric Material"><div class="mat-media"><img src="/assest/fabric/Teal Blue Pure Satin Charmeuse.jpeg" alt="Teal Blue Pure Satin Charmeuse" /><span class="mat-cat-tag">Fabric Material</span><button type="button" class="wish-heart" onclick="toggleWishlist(14)">🤍</button></div><div class="mat-body"><span class="mat-shop">Shegaon Royal Textiles • Shegaon</span><h4 class="mat-title">Teal Blue Pure Satin Charmeuse</h4><p class="mat-spec">58" Width • Liquid Silk Satin</p><div class="mat-controls"><div><strong>₹610</strong><small>/meter</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-14"><option value="1">1m</option><option value="2" selected>2m</option><option value="3">3m</option><option value="4">4m</option><option value="5">5m</option></select><button type="button" class="btn-dark" onclick="addFromCard(14)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="15" data-cat="Fabric Material"><div class="mat-media"><img src="/assest/fabric/Lavender Mirror-Work Net Fabric.jpeg" alt="Lavender Mirror-Work Net Fabric" /><span class="mat-cat-tag">Fabric Material</span><button type="button" class="wish-heart" onclick="toggleWishlist(15)">🤍</button></div><div class="mat-body"><span class="mat-shop">Laxmi Road Heritage Silks • Pune</span><h4 class="mat-title">Lavender Mirror-Work Net Fabric</h4><p class="mat-spec">44" Width • Abhla Mirror &amp; Resham</p><div class="mat-controls"><div><strong>₹740</strong><small>/meter</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-15"><option value="1">1m</option><option value="2" selected>2m</option><option value="3">3m</option><option value="4">4m</option><option value="5">5m</option></select><button type="button" class="btn-dark" onclick="addFromCard(15)">+ Bag</button></div></div></div></article>
+
+      <!-- LACE MATERIAL (16–30) -->
+      <article class="mat-card" data-id="16" data-cat="Lace Material"><div class="mat-media"><img src="/assest/hero image/Antique Gold Zari Gota Patti.jpeg" alt="Antique Gold Zari Gota Patti Trim" /><span class="mat-cat-tag">Lace Material</span><button type="button" class="wish-heart" onclick="toggleWishlist(16)">🤍</button></div><div class="mat-body"><span class="mat-shop">Ravivar Peth Trims • Pune</span><h4 class="mat-title">Antique Gold Zari Gota Patti Trim</h4><p class="mat-spec">2.5" Width • Rajasthani Gota Work</p><div class="mat-controls"><div><strong>₹280</strong><small>/meter</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-16"><option value="1">1m</option><option value="2" selected>2m</option><option value="3">3m</option><option value="4">4m</option><option value="5">5m</option></select><button type="button" class="btn-dark" onclick="addFromCard(16)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="17" data-cat="Lace Material"><div class="mat-media"><img src="/assest/lace/Alencon Ivory Scallop Bridal Lace.jpeg" alt="Alencon Ivory Scallop Bridal Lace" /><span class="mat-cat-tag">Lace Material</span><button type="button" class="wish-heart" onclick="toggleWishlist(17)">🤍</button></div><div class="mat-body"><span class="mat-shop">Colaba Couture Trims • Mumbai</span><h4 class="mat-title">Alencon Ivory Scallop Bridal Lace</h4><p class="mat-spec">3.5" Width • Floral Scallop Edge</p><div class="mat-controls"><div><strong>₹340</strong><small>/meter</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-17"><option value="1">1m</option><option value="2" selected>2m</option><option value="3">3m</option><option value="4">4m</option><option value="5">5m</option></select><button type="button" class="btn-dark" onclick="addFromCard(17)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="18" data-cat="Lace Material"><div class="mat-media"><img src="/assest/lace/Pearl & Cutdana Bridal Edging Lace.jpeg" alt="Pearl & Cutdana Bridal Edging Lace" /><span class="mat-cat-tag">Lace Material</span><button type="button" class="wish-heart" onclick="toggleWishlist(18)">🤍</button></div><div class="mat-body"><span class="mat-shop">Colaba Lace Studio • Mumbai</span><h4 class="mat-title">Pearl &amp; Cutdana Bridal Edging Lace</h4><p class="mat-spec">3" Width • Hand-Beaded Moti Trim</p><div class="mat-controls"><div><strong>₹360</strong><small>/meter</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-18"><option value="1">1m</option><option value="2" selected>2m</option><option value="3">3m</option><option value="4">4m</option><option value="5">5m</option></select><button type="button" class="btn-dark" onclick="addFromCard(18)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="19" data-cat="Lace Material"><div class="mat-media"><img src="/assest/lace/Ivory Crochet Scallop Border Lace.jpeg" alt="Ivory Crochet Scallop Border Lace" /><span class="mat-cat-tag">Lace Material</span><button type="button" class="wish-heart" onclick="toggleWishlist(19)">🤍</button></div><div class="mat-body"><span class="mat-shop">Tulsi Baug Lace House • Pune</span><h4 class="mat-title">Ivory Crochet Scallop Border Lace</h4><p class="mat-spec">3.5" Width • Hand-Crochet Cotton</p><div class="mat-controls"><div><strong>₹220</strong><small>/meter</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-19"><option value="1">1m</option><option value="2" selected>2m</option><option value="3">3m</option><option value="4">4m</option><option value="5">5m</option></select><button type="button" class="btn-dark" onclick="addFromCard(19)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="20" data-cat="Lace Material"><div class="mat-media"><img src="/assest/lace/Rose Gold Sequined Embroidered Border.jpeg" alt="Rose Gold Sequined Embroidered Border" /><span class="mat-cat-tag">Lace Material</span><button type="button" class="wish-heart" onclick="toggleWishlist(20)">🤍</button></div><div class="mat-body"><span class="mat-shop">Camp Couture Trims • Pune</span><h4 class="mat-title">Rose Gold Sequined Embroidered Border</h4><p class="mat-spec">4" Width • Matte Sequin Velvet Base</p><div class="mat-controls"><div><strong>₹310</strong><small>/meter</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-20"><option value="1">1m</option><option value="2" selected>2m</option><option value="3">3m</option><option value="4">4m</option><option value="5">5m</option></select><button type="button" class="btn-dark" onclick="addFromCard(20)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="21" data-cat="Lace Material"><div class="mat-media"><img src="/assest/lace/Champagne Thread-Work Floral Lace.jpeg" alt="Champagne Thread-Work Floral Lace" /><span class="mat-cat-tag">Lace Material</span><button type="button" class="wish-heart" onclick="toggleWishlist(21)">🤍</button></div><div class="mat-body"><span class="mat-shop">Aundh Lace Gallery • Pune</span><h4 class="mat-title">Champagne Thread-Work Floral Lace</h4><p class="mat-spec">3" Width • Resham Dori Embroidery</p><div class="mat-controls"><div><strong>₹240</strong><small>/meter</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-21"><option value="1">1m</option><option value="2" selected>2m</option><option value="3">3m</option><option value="4">4m</option><option value="5">5m</option></select><button type="button" class="btn-dark" onclick="addFromCard(21)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="22" data-cat="Lace Material"><div class="mat-media"><img src="/assest/lace/Emerald Velvet & Zardozi Patt.jpeg" alt="Emerald Velvet & Zardozi Patti" /><span class="mat-cat-tag">Lace Material</span><button type="button" class="wish-heart" onclick="toggleWishlist(22)">🤍</button></div><div class="mat-body"><span class="mat-shop">Koregaon Trim House • Pune</span><h4 class="mat-title">Emerald Velvet &amp; Zardozi Patti</h4><p class="mat-spec">4.5" Width • Dabka &amp; Zardozi on Velvet</p><div class="mat-controls"><div><strong>₹390</strong><small>/meter</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-22"><option value="1">1m</option><option value="2" selected>2m</option><option value="3">3m</option><option value="4">4m</option><option value="5">5m</option></select><button type="button" class="btn-dark" onclick="addFromCard(22)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="23" data-cat="Lace Material"><div class="mat-media"><img src="/assest/lace/Silver Kiran Metallic Fringe Lace.jpeg" alt="Silver Kiran Metallic Fringe Lace" /><span class="mat-cat-tag">Lace Material</span><button type="button" class="wish-heart" onclick="toggleWishlist(23)">🤍</button></div><div class="mat-body"><span class="mat-shop">Bohri Ali Lace Mart • Pune</span><h4 class="mat-title">Silver Kiran Metallic Fringe Lace</h4><p class="mat-spec">2" Width • Traditional Kiran Fringe</p><div class="mat-controls"><div><strong>₹190</strong><small>/meter</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-23"><option value="1">1m</option><option value="2" selected>2m</option><option value="3">3m</option><option value="4">4m</option><option value="5">5m</option></select><button type="button" class="btn-dark" onclick="addFromCard(23)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="24" data-cat="Lace Material"><div class="mat-media"><img src="/assest/lace/Pastel Pink Mirror-Work Lehenga Border.jpeg" alt="Pastel Pink Mirror-Work Lehenga Border" /><span class="mat-cat-tag">Lace Material</span><button type="button" class="wish-heart" onclick="toggleWishlist(24)">🤍</button></div><div class="mat-body"><span class="mat-shop">Lajpat Nagar Trims • Delhi</span><h4 class="mat-title">Pastel Pink Mirror-Work Lehenga Border</h4><p class="mat-spec">5" Width • Foil Mirror &amp; Thread</p><div class="mat-controls"><div><strong>₹340</strong><small>/meter</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-24"><option value="1">1m</option><option value="2" selected>2m</option><option value="3">3m</option><option value="4">4m</option><option value="5">5m</option></select><button type="button" class="btn-dark" onclick="addFromCard(24)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="25" data-cat="Lace Material"><div class="mat-media"><img src="/assest/lace/Vintage Cotton Guipure Lace Trim.jpeg" alt="Vintage Cotton Guipure Lace Trim" /><span class="mat-cat-tag">Lace Material</span><button type="button" class="wish-heart" onclick="toggleWishlist(25)">🤍</button></div><div class="mat-body"><span class="mat-shop">Commercial St Supplies • Bengaluru</span><h4 class="mat-title">Vintage Cotton Guipure Lace Trim</h4><p class="mat-spec">2.5" Width • Guipure Openwork</p><div class="mat-controls"><div><strong>₹210</strong><small>/meter</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-25"><option value="1">1m</option><option value="2" selected>2m</option><option value="3">3m</option><option value="4">4m</option><option value="5">5m</option></select><button type="button" class="btn-dark" onclick="addFromCard(25)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="26" data-cat="Lace Material"><div class="mat-media"><img src="/assest/lace/Maroon Bridal Heavy Velvet Border.jpeg" alt="Maroon Bridal Heavy Velvet Border" /><span class="mat-cat-tag">Lace Material</span><button type="button" class="wish-heart" onclick="toggleWishlist(26)">🤍</button></div><div class="mat-body"><span class="mat-shop">Laxmi Road Lace Studio • Pune</span><h4 class="mat-title">Maroon Bridal Heavy Velvet Border</h4><p class="mat-spec">6" Width • Heavy Zari Bridal Patti</p><div class="mat-controls"><div><strong>₹450</strong><small>/meter</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-26"><option value="1">1m</option><option value="2" selected>2m</option><option value="3">3m</option><option value="4">4m</option><option value="5">5m</option></select><button type="button" class="btn-dark" onclick="addFromCard(26)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="27" data-cat="Lace Material"><div class="mat-media"><img src="/assest/lace/White Organza Ruffle Pleated Lace.jpeg" alt="White Organza Ruffle Pleated Lace" /><span class="mat-cat-tag">Lace Material</span><button type="button" class="wish-heart" onclick="toggleWishlist(27)">🤍</button></div><div class="mat-body"><span class="mat-shop">Viman Nagar Trims • Pune</span><h4 class="mat-title">White Organza Ruffle Pleated Lace</h4><p class="mat-spec">3" Width • Pleated Silk Organza</p><div class="mat-controls"><div><strong>₹180</strong><small>/meter</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-27"><option value="1">1m</option><option value="2" selected>2m</option><option value="3">3m</option><option value="4">4m</option><option value="5">5m</option></select><button type="button" class="btn-dark" onclick="addFromCard(27)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="28" data-cat="Lace Material"><div class="mat-media"><img src="/assest/lace/Gold Leaf Cutwork Tissue Border.jpeg" alt="Gold Leaf Cutwork Tissue Border" /><span class="mat-cat-tag">Lace Material</span><button type="button" class="wish-heart" onclick="toggleWishlist(28)">🤍</button></div><div class="mat-body"><span class="mat-shop">Ravivar Peth Trims • Pune</span><h4 class="mat-title">Gold Leaf Cutwork Tissue Border</h4><p class="mat-spec">3.5" Width • Laser-Cut Zari Tissue</p><div class="mat-controls"><div><strong>₹290</strong><small>/meter</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-28"><option value="1">1m</option><option value="2" selected>2m</option><option value="3">3m</option><option value="4">4m</option><option value="5">5m</option></select><button type="button" class="btn-dark" onclick="addFromCard(28)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="29" data-cat="Lace Material"><div class="mat-media"><img src="/assest/lace/Peach Resham Floral Applique Lace.jpeg" alt="Peach Resham Floral Applique Lace" /><span class="mat-cat-tag">Lace Material</span><button type="button" class="wish-heart" onclick="toggleWishlist(29)">🤍</button></div><div class="mat-body"><span class="mat-shop">Shegaon Boutique Trims • Shegaon</span><h4 class="mat-title">Peach Resham Floral Applique Lace</h4><p class="mat-spec">3" Width • 3D Floral Applique</p><div class="mat-controls"><div><strong>₹260</strong><small>/meter</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-29"><option value="1">1m</option><option value="2" selected>2m</option><option value="3">3m</option><option value="4">4m</option><option value="5">5m</option></select><button type="button" class="btn-dark" onclick="addFromCard(29)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="30" data-cat="Lace Material"><div class="mat-media"><img src="/assest/lace/Black & Gold Beaded Evening Trim.jpeg" alt="Black & Gold Beaded Evening Trim" /><span class="mat-cat-tag">Lace Material</span><button type="button" class="wish-heart" onclick="toggleWishlist(30)">🤍</button></div><div class="mat-body"><span class="mat-shop">Bandra Couture Trims • Mumbai</span><h4 class="mat-title">Black &amp; Gold Beaded Evening Trim</h4><p class="mat-spec">2.5" Width • Glass Bugle Beads</p><div class="mat-controls"><div><strong>₹330</strong><small>/meter</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-30"><option value="1">1m</option><option value="2" selected>2m</option><option value="3">3m</option><option value="4">4m</option><option value="5">5m</option></select><button type="button" class="btn-dark" onclick="addFromCard(30)">+ Bag</button></div></div></div></article>
+
+      <!-- DIMODS & STONES (31–45) -->
+      <article class="mat-card" data-id="31" data-cat="Dimods & Stones"><div class="mat-media"><img src="/assest/stones/Royal Kundan & Tear-Drop Dimod Pack.jpeg" alt="Royal Kundan & Tear-Drop Dimod Pack" /><span class="mat-cat-tag">Dimods &amp; Stones</span><button type="button" class="wish-heart" onclick="toggleWishlist(31)">🤍</button></div><div class="mat-body"><span class="mat-shop">Ravivar Peth Zardosi House • Pune</span><h4 class="mat-title">Royal Kundan &amp; Tear-Drop Dimod Pack</h4><p class="mat-spec">100 pcs/pack • Gold-Foil Setting</p><div class="mat-controls"><div><strong>₹240</strong><small>/pack</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-31"><option value="1" selected>1 pack</option><option value="2">2 packs</option></select><button type="button" class="btn-dark" onclick="addFromCard(31)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="32" data-cat="Dimods & Stones"><div class="mat-media"><img src="/assest/stones/Aurelia Zardosi & Polki Motif Set.jpeg" alt="Aurelia Zardosi & Polki Motif Set" /><span class="mat-cat-tag">Dimods &amp; Stones</span><button type="button" class="wish-heart" onclick="toggleWishlist(32)">🤍</button></div><div class="mat-body"><span class="mat-shop">Kinari Bazaar Guild • Delhi</span><h4 class="mat-title">Aurelia Zardosi &amp; Polki Motif Set</h4><p class="mat-spec">12 Hand-Crafted Bridal Buttis</p><div class="mat-controls"><div><strong>₹420</strong><small>/set</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-32"><option value="1" selected>1 set</option><option value="2">2 sets</option></select><button type="button" class="btn-dark" onclick="addFromCard(32)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="33" data-cat="Dimods & Stones"><div class="mat-media"><img src="/assest/stones/Swarovski Crystal & Pearl Bridal Trim.jpeg" alt="Swarovski Crystal & Pearl Bridal Trim" /><span class="mat-cat-tag">Dimods &amp; Stones</span><button type="button" class="wish-heart" onclick="toggleWishlist(33)">🤍</button></div><div class="mat-body"><span class="mat-shop">Camp Embellishment Guild • Pune</span><h4 class="mat-title">Swarovski Crystal &amp; Pearl Bridal Trim</h4><p class="mat-spec">1.5" Width • Faceted Crystal Chain</p><div class="mat-controls"><div><strong>₹310</strong><small>/meter</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-33"><option value="1">1m</option><option value="2" selected>2m</option></select><button type="button" class="btn-dark" onclick="addFromCard(33)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="34" data-cat="Dimods & Stones"><div class="mat-media"><img src="/assest/stones/Antique Gold Bullion & Rhinestone Butti.jpeg" alt="Antique Gold Bullion & Rhinestone Butti" /><span class="mat-cat-tag">Dimods &amp; Stones</span><button type="button" class="wish-heart" onclick="toggleWishlist(34)">🤍</button></div><div class="mat-body"><span class="mat-shop">Laxmi Road Stone Mart • Pune</span><h4 class="mat-title">Antique Gold Bullion &amp; Rhinestone Butti</h4><p class="mat-spec">12 motifs • Hand-Crafted Zardosi</p><div class="mat-controls"><div><strong>₹290</strong><small>/set</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-34"><option value="1" selected>1 set</option><option value="2">2 sets</option></select><button type="button" class="btn-dark" onclick="addFromCard(34)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="35" data-cat="Dimods & Stones"><div class="mat-media"><img src="/assest/stones/Emerald Green Kundan Neckline Applique.jpeg" alt="Emerald Green Kundan Neckline Applique" /><span class="mat-cat-tag">Dimods &amp; Stones</span><button type="button" class="wish-heart" onclick="toggleWishlist(35)">🤍</button></div><div class="mat-body"><span class="mat-shop">Bridal Craft Pune • Pune</span><h4 class="mat-title">Emerald Green Kundan Neckline Applique</h4><p class="mat-spec">Full Gala Patch • Hand-Embroidered</p><div class="mat-controls"><div><strong>₹420</strong><small>/patch</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-35"><option value="1" selected>1 patch</option><option value="2">2 patches</option></select><button type="button" class="btn-dark" onclick="addFromCard(35)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="36" data-cat="Dimods & Stones"><div class="mat-media"><img src="/assest/stones/Silver Zirconia Sew-On Stone Pack.jpeg" alt="Silver Zirconia Sew-On Stone Pack" /><span class="mat-cat-tag">Dimods &amp; Stones</span><button type="button" class="wish-heart" onclick="toggleWishlist(36)">🤍</button></div><div class="mat-body"><span class="mat-shop">Bohri Ali Stone House • Pune</span><h4 class="mat-title">Silver Zirconia Sew-On Stone Pack</h4><p class="mat-spec">150 pcs/pack • Prong-Set Zirconia</p><div class="mat-controls"><div><strong>₹260</strong><small>/pack</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-36"><option value="1" selected>1 pack</option><option value="2">2 packs</option></select><button type="button" class="btn-dark" onclick="addFromCard(36)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="37" data-cat="Dimods & Stones"><div class="mat-media"><img src="/assest/stones/Ruby Red Polki & Pearl Motif Set.jpeg" alt="Ruby Red Polki & Pearl Motif Set" /><span class="mat-cat-tag">Dimods &amp; Stones</span><button type="button" class="wish-heart" onclick="toggleWishlist(37)">🤍</button></div><div class="mat-body"><span class="mat-shop">Ravivar Peth Zardosi House • Pune</span><h4 class="mat-title">Ruby Red Polki &amp; Pearl Motif Set</h4><p class="mat-spec">10 motifs • Uncut Polki &amp; Moti</p><div class="mat-controls"><div><strong>₹380</strong><small>/set</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-37"><option value="1" selected>1 set</option><option value="2">2 sets</option></select><button type="button" class="btn-dark" onclick="addFromCard(37)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="38" data-cat="Dimods & Stones"><div class="mat-media"><img src="/assest/stones/Champagne Glass-Bead & Sequin Tassels.jpeg" alt="Champagne Glass-Bead & Sequin Tassels" /><span class="mat-cat-tag">Dimods &amp; Stones</span><button type="button" class="wish-heart" onclick="toggleWishlist(38)">🤍</button></div><div class="mat-body"><span class="mat-shop">Aundh Couture Supplies • Pune</span><h4 class="mat-title">Champagne Glass-Bead &amp; Sequin Tassels</h4><p class="mat-spec">2" Width • Hand-Strung Fringe</p><div class="mat-controls"><div><strong>₹210</strong><small>/meter</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-38"><option value="1">1m</option><option value="2" selected>2m</option></select><button type="button" class="btn-dark" onclick="addFromCard(38)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="39" data-cat="Dimods & Stones"><div class="mat-media"><img src="/assest/stones/Gold Kasab & Cutdana Latkan Pair.jpeg" alt="Gold Kasab & Cutdana Latkan Pair" /><span class="mat-cat-tag">Dimods &amp; Stones</span><button type="button" class="wish-heart" onclick="toggleWishlist(39)">🤍</button></div><div class="mat-body"><span class="mat-shop">FC Road Bridal Trims • Pune</span><h4 class="mat-title">Gold Kasab &amp; Cutdana Latkan Pair</h4><p class="mat-spec">1 Pair Heavy • Bridal Hangings</p><div class="mat-controls"><div><strong>₹350</strong><small>/pair</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-39"><option value="1" selected>1 pair</option><option value="2">2 pairs</option></select><button type="button" class="btn-dark" onclick="addFromCard(39)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="40" data-cat="Dimods & Stones"><div class="mat-media"><img src="/assest/stones/Iridescent AB Crystal Hotfix Stones.jpeg" alt="Iridescent AB Crystal Hotfix Stones" /><span class="mat-cat-tag">Dimods &amp; Stones</span><button type="button" class="wish-heart" onclick="toggleWishlist(40)">🤍</button></div><div class="mat-body"><span class="mat-shop">Chickpet Craft Store • Bengaluru</span><h4 class="mat-title">Iridescent AB Crystal Hotfix Stones</h4><p class="mat-spec">500 pcs/pack • SS16 Heat-Activated</p><div class="mat-controls"><div><strong>₹180</strong><small>/pack</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-40"><option value="1" selected>1 pack</option><option value="2">2 packs</option></select><button type="button" class="btn-dark" onclick="addFromCard(40)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="41" data-cat="Dimods & Stones"><div class="mat-media"><img src="/assest/stones/Peacock Zardozi & Stone Blouse Motifs.jpeg" alt="Peacock Zardozi & Stone Blouse Motifs" /><span class="mat-cat-tag">Dimods &amp; Stones</span><button type="button" class="wish-heart" onclick="toggleWishlist(41)">🤍</button></div><div class="mat-body"><span class="mat-shop">Laxmi Road Stone Mart • Pune</span><h4 class="mat-title">Peacock Zardozi &amp; Stone Blouse Motifs</h4><p class="mat-spec">2 Sleeve Patches • Peacock Work</p><div class="mat-controls"><div><strong>₹460</strong><small>/set</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-41"><option value="1" selected>1 set</option><option value="2">2 sets</option></select><button type="button" class="btn-dark" onclick="addFromCard(41)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="42" data-cat="Dimods & Stones"><div class="mat-media"><img src="assest/stones/Pearl Cluster & Diamante Waist Belt Trim.jpeg" alt="Pearl Cluster & Diamante Waist Belt Trim" /><span class="mat-cat-tag">Dimods &amp; Stones</span><button type="button" class="wish-heart" onclick="toggleWishlist(42)">🤍</button></div><div class="mat-body"><span class="mat-shop">Bandra Embellishment Guild • Mumbai</span><h4 class="mat-title">Pearl Cluster &amp; Diamante Waist Belt Trim</h4><p class="mat-spec">36" Length • Bridal Kamarbandh</p><div class="mat-controls"><div><strong>₹490</strong><small>/belt</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-42"><option value="1" selected>1 belt</option><option value="2">2 belts</option></select><button type="button" class="btn-dark" onclick="addFromCard(42)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="43" data-cat="Dimods & Stones"><div class="mat-media"><img src="/assest/stones/Rose Gold Mirror & Stone Lace Strip.jpeg" alt="Rose Gold Mirror & Stone Lace Strip" /><span class="mat-cat-tag">Dimods &amp; Stones</span><button type="button" class="wish-heart" onclick="toggleWishlist(43)">🤍</button></div><div class="mat-body"><span class="mat-shop">Baner Craft Studio • Pune</span><h4 class="mat-title">Rose Gold Mirror &amp; Stone Lace Strip</h4><p class="mat-spec">1.5" Width • Real Glass Mirror Trim</p><div class="mat-controls"><div><strong>₹270</strong><small>/meter</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-43"><option value="1">1m</option><option value="2" selected>2m</option></select><button type="button" class="btn-dark" onclick="addFromCard(43)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="44" data-cat="Dimods & Stones"><div class="mat-media"><img src="/assest/stones/Sapphire Blue Crystal Sleeve Buttis.jpeg" alt="Sapphire Blue Crystal Sleeve Buttis" /><span class="mat-cat-tag">Dimods &amp; Stones</span><button type="button" class="wish-heart" onclick="toggleWishlist(44)">🤍</button></div><div class="mat-body"><span class="mat-shop">Shegaon Zardosi House • Shegaon</span><h4 class="mat-title">Sapphire Blue Crystal Sleeve Buttis</h4><p class="mat-spec">20 pcs/pack • Sew-On Metal Base</p><div class="mat-controls"><div><strong>₹320</strong><small>/pack</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-44"><option value="1" selected>1 pack</option><option value="2">2 packs</option></select><button type="button" class="btn-dark" onclick="addFromCard(44)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="45" data-cat="Dimods & Stones"><div class="mat-media"><img src="/assest/stones/Multi-Color Navratna Sew-On Dimods.jpeg" alt="Multi-Color Navratna Sew-On Dimods" /><span class="mat-cat-tag">Dimods &amp; Stones</span><button type="button" class="wish-heart" onclick="toggleWishlist(45)">🤍</button></div><div class="mat-body"><span class="mat-shop">Chandni Chowk Stone House • Delhi</span><h4 class="mat-title">Multi-Color Navratna Sew-On Dimods</h4><p class="mat-spec">90 pcs/pack • 9-Gemstone Color Set</p><div class="mat-controls"><div><strong>₹340</strong><small>/pack</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-45"><option value="1" selected>1 pack</option><option value="2">2 packs</option></select><button type="button" class="btn-dark" onclick="addFromCard(45)">+ Bag</button></div></div></div></article>
+
+      <!-- DUPATTA FABRIC (46–60) -->
+      <article class="mat-card" data-id="46" data-cat="Dupatta Fabric"><div class="mat-media"><img src="/assest/dupatta/Bridal Scallop Embroidered Net Dupatta.jpeg" alt="Bridal Scallop Embroidered Net Dupatta" /><span class="mat-cat-tag">Dupatta Fabric</span><button type="button" class="wish-heart" onclick="toggleWishlist(46)">🤍</button></div><div class="mat-body"><span class="mat-shop">Laxmi Road Dupatta Mahal • Pune</span><h4 class="mat-title">Bridal Scallop Embroidered Net Dupatta</h4><p class="mat-spec">2.5m Standard • 4-Side Zari Scallop</p><div class="mat-controls"><div><strong>₹790</strong><small>/pc</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-46"><option value="1" selected>1 pc</option><option value="2">2 pcs</option></select><button type="button" class="btn-dark" onclick="addFromCard(46)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="47" data-cat="Dupatta Fabric"><div class="mat-media"><img src="/assest/dupatta/Banarasi Pure Silk Bandhani Dupatta.jpeg" alt="Banarasi Pure Silk Bandhani Dupatta" /><span class="mat-cat-tag">Dupatta Fabric</span><button type="button" class="wish-heart" onclick="toggleWishlist(47)">🤍</button></div><div class="mat-body"><span class="mat-shop">Varanasi Silk House • Bengaluru</span><h4 class="mat-title">Banarasi Pure Silk Bandhani Dupatta</h4><p class="mat-spec">2.5m Standard • Hand Tie-Dye Silk</p><div class="mat-controls"><div><strong>₹1150</strong><small>/pc</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-47"><option value="1" selected>1 pc</option><option value="2">2 pcs</option></select><button type="button" class="btn-dark" onclick="addFromCard(47)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="48" data-cat="Dupatta Fabric"><div class="mat-media"><img src="/assest/dupatta/Pastel Organza Hand-Painted Dupatta.jpeg" alt="Pastel Organza Hand-Painted Dupatta" /><span class="mat-cat-tag">Dupatta Fabric</span><button type="button" class="wish-heart" onclick="toggleWishlist(48)">🤍</button></div><div class="mat-body"><span class="mat-shop">Mehrauli Studio • Delhi</span><h4 class="mat-title">Pastel Organza Hand-Painted Dupatta</h4><p class="mat-spec">2.5m Standard • Brush-Painted Silk</p><div class="mat-controls"><div><strong>₹680</strong><small>/pc</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-48"><option value="1" selected>1 pc</option><option value="2">2 pcs</option></select><button type="button" class="btn-dark" onclick="addFromCard(48)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="49" data-cat="Dupatta Fabric"><div class="mat-media"><img src="/assest/dupatta/Crimson Velvet Bridal Odhni Fabric.jpeg" alt="Crimson Velvet Bridal Odhni Fabric" /><span class="mat-cat-tag">Dupatta Fabric</span><button type="button" class="wish-heart" onclick="toggleWishlist(49)">🤍</button></div><div class="mat-body"><span class="mat-shop">Camp Bridal Heritage • Pune</span><h4 class="mat-title">Crimson Velvet Bridal Odhni Fabric</h4><p class="mat-spec">2.5m Standard • Heavy Zardozi Velvet</p><div class="mat-controls"><div><strong>₹1350</strong><small>/pc</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-49"><option value="1" selected>1 pc</option><option value="2">2 pcs</option></select><button type="button" class="btn-dark" onclick="addFromCard(49)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="50" data-cat="Dupatta Fabric"><div class="mat-media"><img src="/assest/dupatta/Ivory Chikankari & Mukaish Georgette.jpeg" alt="Ivory Chikankari & Mukaish Georgette" /><span class="mat-cat-tag">Dupatta Fabric</span><button type="button" class="wish-heart" onclick="toggleWishlist(50)">🤍</button></div><div class="mat-body"><span class="mat-shop">Lucknowi Looms • Delhi</span><h4 class="mat-title">Ivory Chikankari &amp; Mukaish Georgette</h4><p class="mat-spec">2.5m Standard • Hand Chikankari</p><div class="mat-controls"><div><strong>₹840</strong><small>/pc</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-50"><option value="1" selected>1 pc</option><option value="2">2 pcs</option></select><button type="button" class="btn-dark" onclick="addFromCard(50)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="51" data-cat="Dupatta Fabric"><div class="mat-media"><img src="/assest/dupatta/Gold Tissue Silk Zari Border Dupatta.jpeg" alt="Gold Tissue Silk Zari Border Dupatta" /><span class="mat-cat-tag">Dupatta Fabric</span><button type="button" class="wish-heart" onclick="toggleWishlist(51)">🤍</button></div><div class="mat-body"><span class="mat-shop">Aundh Textile Gallery • Pune</span><h4 class="mat-title">Gold Tissue Silk Zari Border Dupatta</h4><p class="mat-spec">2.5m Standard • Woven Gold Tissue</p><div class="mat-controls"><div><strong>₹920</strong><small>/pc</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-51"><option value="1" selected>1 pc</option><option value="2">2 pcs</option></select><button type="button" class="btn-dark" onclick="addFromCard(51)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="52" data-cat="Dupatta Fabric"><div class="mat-media"><img src="/assest/dupatta/Blush Pink Pearl-Work Net Dupatta.jpeg" alt="Blush Pink Pearl-Work Net Dupatta" /><span class="mat-cat-tag">Dupatta Fabric</span><button type="button" class="wish-heart" onclick="toggleWishlist(52)">🤍</button></div><div class="mat-body"><span class="mat-shop">Juhu Couture • Mumbai</span><h4 class="mat-title">Blush Pink Pearl-Work Net Dupatta</h4><p class="mat-spec">2.5m Standard • All-Over Pearl Work</p><div class="mat-controls"><div><strong>₹760</strong><small>/pc</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-52"><option value="1" selected>1 pc</option><option value="2">2 pcs</option></select><button type="button" class="btn-dark" onclick="addFromCard(52)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="53" data-cat="Dupatta Fabric"><div class="mat-media"><img src="/assest/dupatta/Emerald Green Patola Silk Dupatta.jpeg" alt="Emerald Green Patola Silk Dupatta" /><span class="mat-cat-tag">Dupatta Fabric</span><button type="button" class="wish-heart" onclick="toggleWishlist(53)">🤍</button></div><div class="mat-body"><span class="mat-shop">Gujarat Weaves Mumbai • Mumbai</span><h4 class="mat-title">Emerald Green Patola Silk Dupatta</h4><p class="mat-spec">2.5m Standard • Double-Ikat Silk</p><div class="mat-controls"><div><strong>₹1080</strong><small>/pc</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-53"><option value="1" selected>1 pc</option><option value="2">2 pcs</option></select><button type="button" class="btn-dark" onclick="addFromCard(53)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="54" data-cat="Dupatta Fabric"><div class="mat-media"><img src="/assest/dupatta/Peach Chiffon Gota-Patti Light Dupatta.jpeg" alt="Peach Chiffon Gota-Patti Light Dupatta" /><span class="mat-cat-tag">Dupatta Fabric</span><button type="button" class="wish-heart" onclick="toggleWishlist(54)">🤍</button></div><div class="mat-body"><span class="mat-shop">Deccan Dupatta Corner • Pune</span><h4 class="mat-title">Peach Chiffon Gota-Patti Light Dupatta</h4><p class="mat-spec">2.5m Standard • Pure Georgette</p><div class="mat-controls"><div><strong>₹590</strong><small>/pc</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-54"><option value="1" selected>1 pc</option><option value="2">2 pcs</option></select><button type="button" class="btn-dark" onclick="addFromCard(54)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="55" data-cat="Dupatta Fabric"><div class="mat-media"><img src="/assest/dupatta/Royal Blue Leheriya Kota Doria Dupatta.jpeg" alt="Royal Blue Leheriya Kota Doria Dupatta" /><span class="mat-cat-tag">Dupatta Fabric</span><button type="button" class="wish-heart" onclick="toggleWishlist(55)">🤍</button></div><div class="mat-body"><span class="mat-shop">Jaipur Craft House • Delhi</span><h4 class="mat-title">Royal Blue Leheriya Kota Doria Dupatta</h4><p class="mat-spec">2.5m Standard • Handloom Kota Checks</p><div class="mat-controls"><div><strong>₹520</strong><small>/pc</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-55"><option value="1" selected>1 pc</option><option value="2">2 pcs</option></select><button type="button" class="btn-dark" onclick="addFromCard(55)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="56" data-cat="Dupatta Fabric"><div class="mat-media"><img src="/assest/dupatta/Champagne Sequined Cocktail Net Dupatta.jpeg" alt="Champagne Sequined Cocktail Net Dupatta" /><span class="mat-cat-tag">Dupatta Fabric</span><button type="button" class="wish-heart" onclick="toggleWishlist(56)">🤍</button></div><div class="mat-body"><span class="mat-shop">Baner Bridal Studio • Pune</span><h4 class="mat-title">Champagne Sequined Cocktail Net Dupatta</h4><p class="mat-spec">2.5m Standard • Micro-Sequin Net</p><div class="mat-controls"><div><strong>₹880</strong><small>/pc</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-56"><option value="1" selected>1 pc</option><option value="2">2 pcs</option></select><button type="button" class="btn-dark" onclick="addFromCard(56)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="57" data-cat="Dupatta Fabric"><div class="mat-media"><img src="/assest/dupatta/Mustard Phulkari Hand-Embroidered Dupatta.jpeg" alt="Mustard Phulkari Hand-Embroidered Dupatta" /><span class="mat-cat-tag">Dupatta Fabric</span><button type="button" class="wish-heart" onclick="toggleWishlist(57)">🤍</button></div><div class="mat-body"><span class="mat-shop">Amritsar Heritage • Delhi</span><h4 class="mat-title">Mustard Phulkari Hand-Embroidered Dupatta</h4><p class="mat-spec">2.5m Standard • Patiala Silk Thread</p><div class="mat-controls"><div><strong>₹960</strong><small>/pc</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-57"><option value="1" selected>1 pc</option><option value="2">2 pcs</option></select><button type="button" class="btn-dark" onclick="addFromCard(57)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="58" data-cat="Dupatta Fabric"><div class="mat-media"><img src="/assest/dupatta/Lavender Zari Butti Chanderi Dupatta.jpeg" alt="Lavender Zari Butti Chanderi Dupatta" /><span class="mat-cat-tag">Dupatta Fabric</span><button type="button" class="wish-heart" onclick="toggleWishlist(58)">🤍</button></div><div class="mat-body"><span class="mat-shop">Viman Nagar Weaves • Pune</span><h4 class="mat-title">Lavender Zari Butti Chanderi Dupatta</h4><p class="mat-spec">2.5m Standard • Handwoven Zari Butti</p><div class="mat-controls"><div><strong>₹740</strong><small>/pc</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-58"><option value="1" selected>1 pc</option><option value="2">2 pcs</option></select><button type="button" class="btn-dark" onclick="addFromCard(58)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="59" data-cat="Dupatta Fabric"><div class="mat-media"><img src="/assest/dupatta/Wine Maroon Jacquard Woven Dupatta.jpeg" alt="Wine Maroon Jacquard Woven Dupatta" /><span class="mat-cat-tag">Dupatta Fabric</span><button type="button" class="wish-heart" onclick="toggleWishlist(59)">🤍</button></div><div class="mat-body"><span class="mat-shop">Shegaon Dupatta Mahal • Shegaon</span><h4 class="mat-title">Wine Maroon Jacquard Woven Dupatta</h4><p class="mat-spec">2.5m Standard • Banarasi Jacquard</p><div class="mat-controls"><div><strong>₹810</strong><small>/pc</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-59"><option value="1" selected>1 pc</option><option value="2">2 pcs</option></select><button type="button" class="btn-dark" onclick="addFromCard(59)">+ Bag</button></div></div></div></article>
+      <article class="mat-card" data-id="60" data-cat="Dupatta Fabric"><div class="mat-media"><img src="/assest/dupatta/Off-White Kalamkari Handloom Dupatta.jpeg" alt="Off-White Kalamkari Handloom Dupatta" /><span class="mat-cat-tag">Dupatta Fabric</span><button type="button" class="wish-heart" onclick="toggleWishlist(60)">🤍</button></div><div class="mat-body"><span class="mat-shop">Kothrud Artisan Looms • Bengaluru</span><h4 class="mat-title">Off-White Kalamkari Handloom Dupatta</h4><p class="mat-spec">2.5m Standard • Pen-Kalamkari Tussar</p><div class="mat-controls"><div><strong>₹650</strong><small>/pc</small></div><div style="display:flex; gap:6px;"><select class="qty-select" id="qty-60"><option value="1" selected>1 pc</option><option value="2">2 pcs</option></select><button type="button" class="btn-dark" onclick="addFromCard(60)">+ Bag</button></div></div></div></article>
+
+    </div>
+  </section>
+
+  
+
+  <!-- 02 / DRAPE & STITCH STUDIO -->
+  <section class="studio-section" id="chapter-studio">
+    <div class="studio-shell">
+      <div class="studio-head">
+        <div>
+          <span style="font-size:11px; letter-spacing:1.6px; text-transform:uppercase; color:var(--champagne); font-weight:700;">02 • INTERACTIVE COMPOSER</span>
+          <h2>Drape &amp; Stitch Couture Studio</h2>
+          <p>Select silhouette, base fabric, border lace, length, size, and master tailor.</p>
+        </div>
+        <div style="font-size:12px; color:var(--ivory-dim); text-align:right;">
+          <div>7-Day Complimentary Fitting Adjustment</div>
+          <div style="color:var(--champagne); font-weight:600; margin-top:2px;">Direct-to-Tailor Parcel Routing</div>
+        </div>
+      </div>
+ 
+      <div class="studio-grid">
+        <div class="studio-canvas-card">
+          <div class="moodboard-stage" id="studioMoodboard">
+            <div class="mb-silhouette">
+              <div class="mb-badge" id="studioSilBadge">M (36-30)</div>
+              <div class="mb-sil-title" id="studioSilTitle">Bridal Kali Lehenga</div>
+              <div class="mb-sil-sub" id="studioSilSub">4.5m Base Fabric + 6m Border Trim</div>
+            </div>
+
+            <div class="mb-swatch-main" id="studioMainSwatch">
+              <img id="studioFabricImg" src="/assest/fabric/base fabric.jpeg" alt="Selected Fabric" />
+              <div class="mb-swatch-label">
+                <span>BASE FABRIC</span>
+                <strong id="studioFabricName">Base Fabric</strong>
+              </div>
+            </div>
+
+            <div class="mb-swatch-trim" id="studioTrimSwatch">
+              <img id="studioLaceImg" src="/assest/lace/BORDER TRIM.jpeg" alt="Selected Lace" />
+              <div class="mb-swatch-label">
+                <span>BORDER TRIM</span>
+                <strong id="studioLaceName">Border Lace</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="studio-summary-strip">
+            <div class="summary-metric">
+              <span>Raw Kit Total</span>
+              <strong id="studioTotalPrice">₹6,720</strong>
+            </div>
+            <div class="summary-metric">
+              <span>Assigned Master Tailor</span>
+              <strong id="studioTailorLabel" style="font-size:17px;">Master Tailor</strong>
+            </div>
+            <button type="button" class="btn-champagne" onclick="addStudioKitToBag()">+ Add Complete Kit to Bag</button>
+          </div>
+        </div>
+
+        <div class="studio-controls-card">
+          <div class="control-block">
+            <label>1. Choose Garment Silhouette</label>
+            <div class="pill-selector" id="studioSilhouettePills">
+              <button type="button" class="sel-pill active" data-sil="Bridal Kali Lehenga" data-meters="4.5" onclick="setStudioSilhouette(this)">Bridal Kali Lehenga (4.5m)</button>
+              <button type="button" class="sel-pill" data-sil="Floor-Length Anarkali" data-meters="4" onclick="setStudioSilhouette(this)">Floor-Length Anarkali (4m)</button>
+              <button type="button" class="sel-pill" data-sil="Groom Zardozi Sherwani" data-meters="3.5" onclick="setStudioSilhouette(this)">Groom Sherwani (3.5m)</button>
+              <button type="button" class="sel-pill" data-sil="Couture Saree Blouse" data-meters="1.5" onclick="setStudioSilhouette(this)">Couture Blouse (1.5m)</button>
+            </div>
+          </div>
+
+          <div class="control-block">
+            <label>2. Select Base Textile</label>
+            <select class="studio-select" id="studioFabricSelect" onchange="updateStudioComposer()"></select>
+          </div>
+
+          <div class="control-block">
+            <label>3. Select Border Lace / Trim</label>
+            <select class="studio-select" id="studioLaceSelect" onchange="updateStudioComposer()"></select>
+          </div>
+
+          <div class="control-block">
+            <label>4. Adjust Fabric Length (<span id="studioMeterDisplay">4.5</span> meters)</label>
+            <input type="range" class="range-slider" id="studioMeterRange" min="1" max="10" step="0.5" value="4.5" oninput="updateStudioComposer()" />
+          </div>
+
+          <div class="control-block">
+            <label>5. Body Size &amp; Master Tailor</label>
+            <div class="pill-selector" style="margin-bottom:10px;" id="studioSizePills">
+              <button type="button" class="sel-pill" onclick="setStudioSize(this, 'XS (32-26)')">XS</button>
+              <button type="button" class="sel-pill" onclick="setStudioSize(this, 'S (34-28)')">S</button>
+              <button type="button" class="sel-pill active" onclick="setStudioSize(this, 'M (36-30)')">M</button>
+              <button type="button" class="sel-pill" onclick="setStudioSize(this, 'L (38-32)')">L</button>
+              <button type="button" class="sel-pill" onclick="setStudioSize(this, 'XL (40-34)')">XL</button>
+              <button type="button" class="sel-pill" onclick="setStudioSize(this, 'XXL (42-36)')">XXL</button>
+            </div>
+            <select class="studio-select" id="studioTailorSelect" onchange="updateStudioComposer()"></select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 / MASTER TAILORS (10 TAILORS — Profile Pic + 4 Work Result src="" Each) -->
+  <section class="chapter-section" id="chapter-tailors">
+    <div class="chapter-sticky-bar">
+      <div class="chapter-sticky-inner">
+        <div class="chapter-heading">
+          <span class="chapter-num">03</span>
+          <div>
+            <h3>Verified Master Tailors (10 Ateliers)</h3>
+            <p>Click stitched result swatch for 2.5x zoom &amp; pan • Photo chat • Photo reviews</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tailors-showcase" id="tailorsGrid">
+
+      <article class="tailor-card" data-tailor-id="1">
+        <div class="tailor-top"><div class="tailor-top-left"><img src="/assest/tailor profile pic/Zoya Couture Profile.jpeg" class="tailor-avatar" alt="Zoya Couture Profile" /><div><span class="tailor-badge">Bridal Lehenga &amp; Groom Sherwani</span><h4>Zoya Couture — Bridal &amp; Groom Guild</h4><p class="tailor-meta-sub">📍 Koregaon Park, Pune • ⭐ 4.9 (230)</p></div></div></div>
+        <div class="portfolio-strip"><img src="/assest/tailor reviwe pic/bridal1.jpeg" alt="Work 1" onclick="openZoomModal(1, 0)" /><img src="/assest/tailor reviwe pic/sherwani 1.jpeg" alt="Work 2" onclick="openZoomModal(1, 1)" /><img src="/assest/tailor reviwe pic/bridal 2.jpeg" alt="Work 3" onclick="openZoomModal(1, 2)" /><img src="/assest/tailor reviwe pic/sherwani 2.jpeg" alt="Work 4" onclick="openZoomModal(1, 3)" /></div>
+        <div class="tailor-footer"><span>7-Day Fitting Guarantee</span><button type="button" class="btn-dark" onclick="openTailorModal(1)">Chat &amp; Reviews</button></div>
+      </article>
+
+      <article class="tailor-card" data-tailor-id="2">
+        <div class="tailor-top"><div class="tailor-top-left"><img src="/assest/tailor profile pic/Aarav & Meera Profile.jpeg" class="tailor-avatar" alt="Aarav & Meera Profile" /><div><span class="tailor-badge">Female Ethnic &amp; Kali Lehengas</span><h4>Aarav &amp; Meera Bespoke Atelier</h4><p class="tailor-meta-sub">📍 FC Road, Pune • ⭐ 4.8 (194)</p></div></div></div>
+        <div class="portfolio-strip"><img src="/assest/tailor reviwe pic/ethnic 1.jpeg" alt="Work 1" onclick="openZoomModal(2, 0)" /><img src="/assest/tailor reviwe pic/ethnic 2.jpeg" alt="Work 2" onclick="openZoomModal(2, 1)" /><img src="/assest/tailor reviwe pic/kali 1.jpeg" alt="Work 3" onclick="openZoomModal(2, 2)" /><img src="/assest/tailor reviwe pic/kali 2.jpeg" alt="Work 4" onclick="openZoomModal(2, 3)" /></div>
+        <div class="tailor-footer"><span>7-Day Fitting Guarantee</span><button type="button" class="btn-dark" onclick="openTailorModal(2)">Chat &amp; Reviews</button></div>
+      </article>
+
+      <article class="tailor-card" data-tailor-id="3">
+        <div class="tailor-top"><div class="tailor-top-left"><img src="/assest/tailor profile pic/Sajghar Profile.jpeg" class="tailor-avatar" alt="Sajghar Profile" /><div><span class="tailor-badge">Bridal &amp; Festive Custom Stitching</span><h4>Sajghar Bespoke Couture Studio</h4><p class="tailor-meta-sub">📍 Shriram Nagar, Shegaon • ⭐ 5.0 (148)</p></div></div></div>
+        <div class="portfolio-strip"><img src="/assest/tailor reviwe pic/bridal 1.1.jpeg" alt="Work 1" onclick="openZoomModal(3, 0)" /><img src="/assest/tailor reviwe pic/festive 1.jpeg" alt="Work 2" onclick="openZoomModal(3, 1)" /><img src="/assest/tailor reviwe pic/bridal 1.2.jpeg" alt="Work 3" onclick="openZoomModal(3, 2)" /><img src="/assest/tailor reviwe pic/festive 2.jpeg" alt="Work 4" onclick="openZoomModal(3, 3)" /></div>
+        <div class="tailor-footer"><span>7-Day Fitting Guarantee</span><button type="button" class="btn-dark" onclick="openTailorModal(3)">Chat &amp; Reviews</button></div>
+      </article>
+
+      <article class="tailor-card" data-tailor-id="4">
+        <div class="tailor-top"><div class="tailor-top-left"><img src="/assest/tailor profile pic/Raza & Sons Profile.jpeg" class="tailor-avatar" alt="Raza & Sons Profile" /><div><span class="tailor-badge">Male Sherwani, Bandhgala &amp; Suits</span><h4>Raza &amp; Sons Master Tailors</h4><p class="tailor-meta-sub">📍 Camp, Pune • ⭐ 4.9 (312)</p></div></div></div>
+        <div class="portfolio-strip"><img src="/assest/tailor reviwe pic/suit 1.jpeg" alt="Work 1" onclick="openZoomModal(4, 0)" /><img src="/assest/tailor reviwe pic/sherwani 1.1.jpeg" alt="Work 2" onclick="openZoomModal(4, 1)" /><img src="/assest/tailor reviwe pic/bandhagala.jpeg" alt="Work 3" onclick="openZoomModal(4, 2)" /><img src="/assest/tailor reviwe pic/suit2.jpeg" alt="Work 4" onclick="openZoomModal(4, 3)" /></div>
+        <div class="tailor-footer"><span>7-Day Fitting Guarantee</span><button type="button" class="btn-dark" onclick="openTailorModal(4)">Chat &amp; Reviews</button></div>
+      </article>
+
+      <article class="tailor-card" data-tailor-id="5">
+        <div class="tailor-top"><div class="tailor-top-left"><img src="/assest/tailor profile pic/Saffron Needle Profile.jpeg" class="tailor-avatar" alt="Saffron Needle Profile" /><div><span class="tailor-badge">Bridal Lehengas &amp; Evening Gowns</span><h4>Saffron Needle Couture House</h4><p class="tailor-meta-sub">📍 Bandra West, Mumbai • ⭐ 4.9 (285)</p></div></div></div>
+        <div class="portfolio-strip"><img src="/assest/tailor reviwe pic/bridal2.1.jpeg" alt="Work 1" onclick="openZoomModal(5, 0)" /><img src="/assest/tailor reviwe pic/gown.jpeg" alt="Work 2" onclick="openZoomModal(5, 1)" /><img src="/assest/tailor reviwe pic/bridal2.2.jpeg" alt="Work 3" onclick="openZoomModal(5, 2)" /><img src="/assest/tailor reviwe pic/gown 2.jpeg" alt="Work 4" onclick="openZoomModal(5, 3)" /></div>
+        <div class="tailor-footer"><span>7-Day Fitting Guarantee</span><button type="button" class="btn-dark" onclick="openTailorModal(5)">Chat &amp; Reviews</button></div>
+      </article>
+
+      <article class="tailor-card" data-tailor-id="6">
+        <div class="tailor-top"><div class="tailor-top-left"><img src="/assest/tailor profile pic/Zardozi & Thread Profile.jpeg" class="tailor-avatar" alt="Zardozi & Thread Profile" /><div><span class="tailor-badge">Bridal Trousseau &amp; Heavy Anarkalis</span><h4>Zardozi &amp; Thread Atelier</h4><p class="tailor-meta-sub">📍 South Ex, Delhi • ⭐ 4.9 (340)</p></div></div></div>
+        <div class="portfolio-strip"><img src="/assest/tailor reviwe pic/anarkali1.1.jpeg" alt="Work 1" onclick="openZoomModal(6, 0)" /><img src="/assest/tailor reviwe pic/anarkali1.2.jpeg" alt="Work 2" onclick="openZoomModal(6, 1)" /><img src="/assest/tailor reviwe pic/trousseau 1.jpeg" alt="Work 3" onclick="openZoomModal(6, 2)" /><img src="/assest/tailor reviwe pic/trousseau 2.jpeg" alt="Work 4" onclick="openZoomModal(6, 3)" /></div>
+        <div class="tailor-footer"><span>7-Day Fitting Guarantee</span><button type="button" class="btn-dark" onclick="openTailorModal(6)">Chat &amp; Reviews</button></div>
+      </article>
+
+      <article class="tailor-card" data-tailor-id="7">
+        <div class="tailor-top"><div class="tailor-top-left"><img src="/assest/tailor profile pic/Noor-e-Khaas Profile.jpeg" class="tailor-avatar" alt="Noor-e-Khaas Profile" /><div><span class="tailor-badge">Female Anarkalis &amp; Designer Blouses</span><h4>Noor-e-Khaas Boutique Tailors</h4><p class="tailor-meta-sub">📍 Aundh, Pune • ⭐ 4.8 (165)</p></div></div></div>
+        <div class="portfolio-strip"><img src="/assest/tailor reviwe pic/anarkali 1.jpeg" alt="Work 1" onclick="openZoomModal(7, 0)" /><img src="/assest/tailor reviwe pic/anarkali 2.jpeg" alt="Work 2" onclick="openZoomModal(7, 1)" /><img src="/assest/tailor reviwe pic/blouse1.1.jpeg" alt="Work 3" onclick="openZoomModal(7, 2)" /><img src="/assest/tailor reviwe pic/blouse1.2.jpeg" alt="Work 4" onclick="openZoomModal(7, 3)" /></div>
+        <div class="tailor-footer"><span>7-Day Fitting Guarantee</span><button type="button" class="btn-dark" onclick="openTailorModal(7)">Chat &amp; Reviews</button></div>
+      </article>
+
+      <article class="tailor-card" data-tailor-id="8">
+        <div class="tailor-top"><div class="tailor-top-left"><img src="/assest/tailor profile pic/Vastra Kala Profile.jpeg" class="tailor-avatar" alt="Vastra Kala Profile" /><div><span class="tailor-badge">Unisex Royal Ethnic &amp; Silk Blouses</span><h4>Vastra Kala Heritage Tailors</h4><p class="tailor-meta-sub">📍 Laxmi Road, Pune • ⭐ 4.8 (276)</p></div></div></div>
+        <div class="portfolio-strip"><img src="/assest/tailor reviwe pic/poshak.jpeg" alt="Work 1" onclick="openZoomModal(8, 0)" /><img src="/assest/tailor reviwe pic/blouse 1.jpeg" alt="Work 2" onclick="openZoomModal(8, 1)" /><img src="/assest/tailor reviwe pic/blouse 2.jpeg" alt="Work 3" onclick="openZoomModal(8, 2)" /><img src="/assest/tailor reviwe pic/royal.jpeg" alt="Work 4" onclick="openZoomModal(8, 3)" /></div>
+        <div class="tailor-footer"><span>7-Day Fitting Guarantee</span><button type="button" class="btn-dark" onclick="openTailorModal(8)">Chat &amp; Reviews</button></div>
+      </article>
+
+      <article class="tailor-card" data-tailor-id="9">
+        <div class="tailor-top"><div class="tailor-top-left"><img src="/assest/tailor profile pic/Darziwala Profile.jpeg" class="tailor-avatar" alt="Darziwala Profile" /><div><span class="tailor-badge">Male Formal, Achkan &amp; Groom Wear</span><h4>Darziwala Modern Bespoke</h4><p class="tailor-meta-sub">📍 Indiranagar, Bengaluru • ⭐ 4.8 (198)</p></div></div></div>
+        <div class="portfolio-strip"><img src="/assest/tailor reviwe pic/formal.jpeg" alt="Work 1" onclick="openZoomModal(9, 0)" /><img src="/assest/tailor reviwe pic/groom.jpeg" alt="Work 2" onclick="openZoomModal(9, 1)" /><img src="/assest/tailor reviwe pic/achkan.jpeg" alt="Work 3" onclick="openZoomModal(9, 2)" /><img src="/assest/tailor reviwe pic/groom 2.jpeg" alt="Work 4" onclick="openZoomModal(9, 3)" /></div>
+        <div class="tailor-footer"><span>7-Day Fitting Guarantee</span><button type="button" class="btn-dark" onclick="openTailorModal(9)">Chat &amp; Reviews</button></div>
+      </article>
+
+      <article class="tailor-card" data-tailor-id="10">
+        <div class="tailor-top"><div class="tailor-top-left"><img src="/assest/tailor profile pic/Kaveri Silk Profile.jpeg" class="tailor-avatar" alt="Kaveri Silk Profile" /><div><span class="tailor-badge">Bridal Saree Blouses &amp; Paithani Drapes</span><h4>Kaveri Silk &amp; Blouse Specialists</h4><p class="tailor-meta-sub">📍 Kothrud, Pune • ⭐ 4.9 (210)</p></div></div></div>
+        <div class="portfolio-strip"><img src="/assest/tailor reviwe pic/blouse2.1.jpeg" alt="Work 1" onclick="openZoomModal(10, 0)" /><img src="/assest/tailor reviwe pic/blouse2.2.jpeg" alt="Work 2" onclick="openZoomModal(10, 1)" /><img src="/assest/tailor reviwe pic/pathani.jpeg" alt="Work 3" onclick="openZoomModal(10, 2)" /><img src="/assest/tailor reviwe pic/pathani2.jpeg" alt="Work 4" onclick="openZoomModal(10, 3)" /></div>
+        <div class="tailor-footer"><span>7-Day Fitting Guarantee</span><button type="button" class="btn-dark" onclick="openTailorModal(10)">Chat &amp; Reviews</button></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand" onclick="resetHome()" style="margin-bottom:12px;">
+            <div class="brand-sigil">S</div>
+            <div>
+              <h1 style="color:var(--ivory);">SilaiStudio</h1>
+              <span style="color:var(--champagne);">Editorial Couture • Custom Stitching</span>
+            </div>
+          </div>
+          <p class="footer-desc">Bespoke couture showroom connecting raw material weavers and master tailors with custom stitched outfits.</p>
+          <div class="footer-badges">
+            <span>✓ 4-Day Uncut Return</span>
+            <span>✓ 7-Day Fitting Guarantee</span>
+            <span>✓ Direct-to-Tailor Dispatch</span>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Raw Textiles (60)</h4>
+          <ul>
+            <li><a href="#chapter-materials" onclick="filterByCategory('Fabric Material', document.querySelector('.cat-chip[data-filter=\'Fabric Material\']'))">Fabric Material (15)</a></li>
+            <li><a href="#chapter-materials" onclick="filterByCategory('Lace Material', document.querySelector('.cat-chip[data-filter=\'Lace Material\']'))">Lace Material (15)</a></li>
+            <li><a href="#chapter-materials" onclick="filterByCategory('Dimods & Stones', document.querySelector('.cat-chip[data-filter=\'Dimods & Stones\']'))">Dimods &amp; Stones (15)</a></li>
+            <li><a href="#chapter-materials" onclick="filterByCategory('Dupatta Fabric', document.querySelector('.cat-chip[data-filter=\'Dupatta Fabric\']'))">Dupatta Fabric (15)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Atelier Services</h4>
+          <ul>
+            <li><a href="#chapter-studio">Drape &amp; Stitch Studio</a></li>
+            <li><a href="#chapter-tailors">10 Verified Master Tailors</a></li>
+            <li><a href="javascript:void(0)" onclick="openOrdersModal()">Track, Cancel &amp; Return Orders</a></li>
+            <li><a href="javascript:void(0)" onclick="openDrawer('wishlist')">Saved Wishlist Collection</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Concierge &amp; Hubs</h4>
+          <ul>
+            <li>📍 Koregaon Park, Pune • Bandra, Mumbai</li>
+            <li>📍 South Ex, Delhi • Indiranagar, Bengaluru</li>
+            <li>📍 Shriram Nagar, Shegaon</li>
+            <li>📞 +91 98230 44120 (10 AM – 8 PM IST)</li>
+            <li>✉️ concierge@silaistudio.in</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 SilaiStudio Bespoke Marketplace Pvt. Ltd. All rights reserved.</span>
+        <div class="footer-legal">
+          <a href="javascript:void(0)" onclick="showToast('Privacy Policy: Your measurements & photos stay private with your selected tailor.')">Privacy Policy</a>
+          <span>•</span>
+          <a href="javascript:void(0)" onclick="showToast('Terms: 4-day return on uncut fabrics & 7-day complimentary fitting adjustment.')">Terms &amp; Fitting Policy</a>
+          <span>•</span>
+          <a href="javascript:void(0)" onclick="showToast('Grievance Desk: grievance@silaistudio.in')">Grievance Redressal</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DRAWER, MODAL & FILE INPUTS -->
+  <div class="overlay-backdrop" id="drawerBackdrop" onclick="if(event.target===this) closeDrawer()">
+    <aside class="drawer-panel">
+      <div class="drawer-head"><h3 id="drawerTitle">Your Bag</h3><button type="button" class="cat-chip" onclick="closeDrawer()">✕ Close</button></div>
+      <div class="drawer-body" id="drawerBody"></div>
+      <div class="drawer-foot" id="drawerFoot"></div>
+    </aside>
+  </div>
+
+  <div class="overlay-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box" id="modalBox"></div>
+  </div>
+
+  <div class="toast-pill" id="toastPill"></div>
+
+  <input type="file" id="chatPhotoInput" accept="image/*" style="display:none;" onchange="handleChatPhotoUpload(event)" />
+  <input type="file" id="reviewPhotoInput" accept="image/*" style="display:none;" onchange="handleReviewPhotoUpload(event)" />
+  <input type="file" id="returnDamagePhotoInput" accept="image/*" multiple style="display:none;" onchange="handleReturnDamagePhotoUpload(event)" />
+
+  <script src="script.js"></script>
+</body>
+</html>
